@@ -1,0 +1,75 @@
+/* === Study Buddy · gaya "buku catatan hangat" (dimuat setelah style.css) === */
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@500;600;700;800&family=Caveat:wght@600;700&display=swap');
+:root{--ink:#4b3f36;--muted:#a1907e;--paper:#fff9ee;--line:#efdfc4;--sage:#7fa57a;--sage-dark:#5c8157;--peach:#f7c9a9;--pink:#f4aeb8;--butter:#f8e0a0;--coral:#e8836f;font-family:'Nunito',sans-serif;color:var(--ink)}
+body,.app{background-color:#fbf3e4;background-image:radial-gradient(#ecd9b8 1.2px,transparent 1.4px);background-size:22px 22px}
+h1,h2,h3,.brand,.nav,.timer-inner strong,.goal-num,.start-btn,.pet-info b{font-family:'Fredoka',sans-serif}
+h1 em,h2 em,em{font-family:'Caveat',cursive;font-style:normal;font-weight:700;color:var(--coral);font-size:1.18em}
+.eyebrow,.side-label,.target-label{font-family:'Caveat',cursive;font-size:15px!important;letter-spacing:.3px!important;color:#c79a6b!important;font-weight:700}
+
+/* Sidebar & topbar */
+.sidebar{background:#fff1da;border-right:2px dashed #ecd5ae}
+.brand{color:#5c4a3a}.brand-mark{background:#f9d9b8;color:#c97a52;border-radius:14px;transform:rotate(-6deg);box-shadow:0 3px 0 #efc59d}
+.nav{border-radius:16px;color:#9a8470;font-size:14px;font-weight:500;transition:transform .2s,background .2s}
+.nav:hover{background:#ffe8c6;transform:rotate(-1deg) translateX(3px)}
+.nav.active{background:#fff;color:#5c8157;box-shadow:0 4px 0 #efd9b4;border:2px solid #f0dfc0}
+.side-pet{background:#ffe6c4!important;border:2px solid #f2d3a6;border-radius:18px!important;box-shadow:0 4px 0 #ecd0a2}
+.topbar{background:rgba(255,246,228,.85);backdrop-filter:blur(8px);position:sticky;top:0;z-index:4;border-bottom:2px dashed #ecd5ae}
+.coin-pill{background:#fff;border:2px solid #f1d9a4;box-shadow:0 3px 0 #ecd08c;font-weight:800}
+
+/* Kartu: tebal, lembut, seperti stiker */
+.timer-card,.companion-card,.sound-card,.goal-card,.break-card,.history-card,.achievements-card,.stat-card,.shop-item,.collection-pet,.modal{background:var(--paper);border:2px solid var(--line);border-radius:26px;box-shadow:0 6px 0 #efdfc4}
+.stat-card,.shop-item,.collection-pet,.break-card{transition:transform .2s,box-shadow .2s}
+.stat-card:hover,.shop-item:hover,.collection-pet.owned:hover,.break-card:hover{transform:translateY(-4px) rotate(-.6deg);box-shadow:0 10px 0 #efdfc4}
+.goal-card{position:relative}
+.goal-card::before,.companion-card::before{content:'';position:absolute;top:-11px;left:30px;width:64px;height:20px;background:repeating-linear-gradient(45deg,#f9cfd5 0 6px,#fbe3e6 6px 12px);opacity:.9;transform:rotate(-4deg);border-radius:3px}
+.companion-card{position:relative}.companion-card::before{left:auto;right:34px;background:repeating-linear-gradient(45deg,#d7e8c8 0 6px,#e9f3df 6px 12px);transform:rotate(3deg)}
+
+/* Timer */
+.timer-ring{background:conic-gradient(#f2a38f var(--progress),#f6e8d0 0)!important;box-shadow:0 8px 0 #efdfc4,0 0 0 8px #fff3de;padding:9px!important}
+.timer-inner{background:#fffaf0!important;border:2px dashed #f0dcbb!important}
+.timer-inner strong{color:#5c4a3a!important;font-weight:600!important}
+.mode-tabs{background:#f8e8cc!important;border-radius:999px!important;padding:5px!important}
+.mode-tabs button{border-radius:999px!important;font-weight:700}
+.mode-tabs .on,.mode-tabs .active,.mode-tabs .selected{background:#fff!important;color:#c76f58!important;box-shadow:0 3px 0 #ecd2a6}
+.start-btn{background:var(--sage)!important;color:#fff!important;border:0!important;border-radius:20px!important;font-size:16px;font-weight:600;box-shadow:0 6px 0 #5c8157!important;transition:transform .12s,box-shadow .12s}
+.start-btn:hover{transform:translateY(-2px)}
+.start-btn:active{transform:translateY(5px);box-shadow:0 1px 0 #5c8157!important}
+input{background:#fffdf7;border:2px solid #efdfc4!important;border-radius:16px!important}
+
+/* Progres (target kecil) */
+.goal-bar{height:16px!important;border-radius:99px!important;background:#f6e8d0!important;border:2px solid #ecd9b8;overflow:hidden}
+.goal-bar i{background:repeating-linear-gradient(45deg,#f2a38f 0 10px,#f6b9a8 10px 20px)!important;border-radius:99px!important}
+.goal-num{font-size:26px!important;color:#c76f58!important}.goal-num span{font-size:13px!important;color:#a1907e!important}
+.goal-progress p{font-size:12px!important;color:#a1907e!important}
+.xp-track{height:12px!important;border-radius:99px!important;background:#f6e8d0!important;border:2px solid #ecd9b8}
+.xp-track i{background:linear-gradient(90deg,#9cc58f,#f0d176)!important;border-radius:99px!important}
+
+/* Panggung pet: pemandangan kecil */
+.pet-showcase{position:relative;display:grid;place-items:center;min-height:250px;border-radius:22px;overflow:hidden;border:2px solid #e8d9bb;background:radial-gradient(120% 55% at 50% 112%,#a9d08f 0 58%,transparent 59%),radial-gradient(80% 40% at 10% 116%,#8fc17c 0 58%,transparent 59%),linear-gradient(180deg,#cfe9f6,#fdecd6 72%)}
+.pet-showcase::before{content:'';position:absolute;top:26px;left:12%;width:56px;height:16px;border-radius:20px;background:#fff;opacity:.9;box-shadow:18px -9px 0 2px #fff,70px 22px 0 -3px #fff}
+.pet-showcase.rarity-rare{background:radial-gradient(120% 55% at 50% 112%,#8fc4b8 0 58%,transparent 59%),linear-gradient(180deg,#bcd8f2,#eadff5 72%)}
+.pet-showcase.rarity-epic{background:radial-gradient(120% 55% at 50% 112%,#a99bd8 0 58%,transparent 59%),linear-gradient(180deg,#b9a6e6,#f9d4e6 72%)}
+.pet-showcase.rarity-legendary{background:radial-gradient(120% 55% at 50% 112%,#e8c46a 0 58%,transparent 59%),linear-gradient(180deg,#ffd9a0,#fff1c9 72%)}
+.pet-showcase.rarity-secret{background:radial-gradient(1.5px 1.5px at 20% 30%,#fff 50%,transparent),radial-gradient(2px 2px at 78% 22%,#fff 50%,transparent),radial-gradient(1.5px 1.5px at 66% 62%,#fff 50%,transparent),radial-gradient(120% 55% at 50% 112%,#5b4a9c 0 58%,transparent 59%),linear-gradient(180deg,#2e2a5e,#7a5fb8 80%)}
+.pet-showcase .pet-emoji{position:relative!important;inset:auto!important;transform:none!important;display:grid;place-items:center;z-index:2}
+.pet-showcase .pet-art{width:190px!important;height:190px!important;animation:petFloat 4.2s ease-in-out infinite;filter:drop-shadow(0 10px 10px rgba(90,70,60,.18))}
+.pet-shadow{position:absolute!important;left:50%!important;bottom:14px!important;top:auto!important;transform:translateX(-50%)!important;width:100px!important;height:14px!important;border-radius:50%;background:rgba(60,70,40,.2);filter:blur(3px);animation:petShadow 4.2s ease-in-out infinite}
+.pet-orbit{display:none}
+.pet-spark{animation:twinkle 2.6s ease-in-out infinite;z-index:3}.pet-spark.s2{animation-delay:1.2s}
+.pet-art .spin{transform-box:view-box;transform-origin:50% 52%;animation:spin 22s linear infinite}
+.pet-art .spin.slow{animation-duration:11s}
+@keyframes petFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-9px) rotate(1.2deg)}}
+@keyframes petShadow{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(.8);opacity:.7}}
+@keyframes twinkle{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1.25)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Koleksi, sidebar, telur */
+.collection-emoji{width:80px;height:80px;display:grid;place-items:center;margin:0 auto 6px;border-radius:22px;background:linear-gradient(160deg,#fdf0da,#f6e4ee)}
+.collection-pet.owned .pet-art{width:70px!important;height:70px!important}
+.collection-pet.is-active{border-color:#9cc58f;box-shadow:0 6px 0 #c9e0bd}
+.collection-pet.locked{opacity:.55}
+.side-pet-art{width:48px!important;height:48px!important;border-radius:16px!important;background:#fff6e4!important}
+.side-pet-art .pet-art{width:44px!important;height:44px!important}
+.hatch-pet .pet-art{width:170px!important;height:170px!important;animation:petFloat 3.6s ease-in-out infinite}
+.toast{background:#5c4a3a!important;border-radius:18px!important;font-weight:700}
+@media(prefers-reduced-motion:reduce){.pet-art,.pet-art .spin,.pet-shadow,.pet-spark{animation:none!important}}
